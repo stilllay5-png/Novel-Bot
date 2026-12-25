@@ -331,21 +331,6 @@
             .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @keyframes nfIndeterminateBar {
-            0% { transform: translateX(-100%); width: 45%; }
-            50% { transform: translateX(65%); width: 55%; }
-            100% { transform: translateX(230%); width: 45%; }
-        }
-        .nf-indeterminate-bar {
-            animation: nfIndeterminateBar 1.5s ease-in-out infinite;
-        }
-        @keyframes nfBoxPopIn {
-            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .nf-action-box-pop {
-            animation: nfBoxPopIn 0.22s ease-out;
-        }
     </style>
 </head>
 <body id="appBody" class="min-h-screen text-slate-800 dark:text-slate-100 antialiased selection:bg-orange-500 selection:text-white">
@@ -394,9 +379,9 @@
                         <span class="hidden md:inline">နောက်ခံပုံ</span>
                     </button>
 
-                    <button type="button" onclick="window.toggleModal('apiModal')" class="glass-panel hover:bg-orange-500/10 px-2.5 py-2 sm:px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap" title="Gemini API Key ၅ ခု ထည့်သွင်းရန်">
+                    <button type="button" onclick="window.toggleModal('apiModal')" class="glass-panel hover:bg-orange-500/10 px-2.5 py-2 sm:px-3 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap" title="Gemini API Key ၁၀ ခု ထည့်သွင်းရန်">
                         <svg class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
-                        <span>API Keys (<span id="topNavKeyCountBadge">0/5</span>)</span>
+                        <span>API Keys (<span id="topNavKeyCountBadge">0/10</span>)</span>
                     </button>
 
                     <button type="button" onclick="window.toggleTheme()" class="glass-panel hover:bg-orange-500/10 p-2 rounded-xl transition active:scale-95" title="Dark / Light Mode">
@@ -549,6 +534,15 @@
                             </button>
                             <button type="button" id="aiTermSearchBtn" onclick="window.extractGlossaryTermsWithAI()" style="background: rgba(168,85,247,0.22); border: 1px solid rgba(168,85,247,0.45); color: #e9d5ff;" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition whitespace-nowrap shadow-sm" title="Link / မူရင်းစာပိုဒ်ထဲမှ လူအမည်၊ ဂိုဏ်း၊ သိုင်းကွက်နှင့် ကျင့်စဉ်အဆင့်များကို AI ဖြင့် ရှာပြီး Note နှင့် Archive ထဲ၌ မရှိသေးပါက တိုက်ရိုက်ထည့်ပေးမည်">
                                 <span>🔍 ဝေါဟာရရှာမည်</span>
+                            </button>
+                            <button type="button" id="aiTermBatch5Btn" onclick="window.extractGlossaryTermsBatchWithAI(1, 5)" style="background: rgba(139,92,246,0.20); border: 1px solid rgba(139,92,246,0.45); color: #ddd6fe;" class="px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition whitespace-nowrap shadow-sm" title="သိမ်းထားသော မူရင်းအခန်း ၁ မှ ၅ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                                <span>🔍 ၁-၅ ခန်း</span>
+                            </button>
+                            <button type="button" id="aiTermBatch10Btn" onclick="window.extractGlossaryTermsBatchWithAI(1, 10)" style="background: rgba(124,58,237,0.22); border: 1px solid rgba(139,92,246,0.5); color: #ddd6fe;" class="px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition whitespace-nowrap shadow-sm" title="သိမ်းထားသော မူရင်းအခန်း ၁ မှ ၁၀ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                                <span>🔍 ၁-၁၀ ခန်း</span>
+                            </button>
+                            <button type="button" id="aiTermBatch15Btn" onclick="window.extractGlossaryTermsBatchWithAI(1, 15)" style="background: rgba(109,40,217,0.24); border: 1px solid rgba(139,92,246,0.55); color: #ede9fe;" class="px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition whitespace-nowrap shadow-sm" title="သိမ်းထားသော မူရင်းအခန်း ၁ မှ ၁၅ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                                <span>🔍 ၁-၁၅ ခန်း</span>
                             </button>
                             <button type="button" onclick="window.copyText('sourceText', 'မူရင်းစာသားကို Copy ကူးပြီးပါပြီ')" class="px-2.5 py-1 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-slate-700 text-xs font-medium flex items-center gap-1 transition whitespace-nowrap">
                                 <span>Copy</span>
@@ -857,7 +851,7 @@
 
                     <button type="button" onclick="window.toggleModal('apiModal')" class="p-3.5 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-between text-left transition">
                         <div>
-                            <div class="text-sm font-semibold text-orange-400">API Keys (၅ ခု) နှင့် AI Model</div>
+                            <div class="text-sm font-semibold text-orange-400">API Keys (၁၀ ခု) နှင့် AI Model</div>
                             <div id="profileActiveModelLabel" class="text-xs text-slate-400 mt-0.5">gemini-2.5-pro</div>
                         </div>
                         <span class="text-slate-400">→</span>
@@ -1502,6 +1496,15 @@
                         <button type="button" onclick="window.extractGlossaryTermsWithAI()" style="background: rgba(168,85,247,0.22); border: 1px solid rgba(168,85,247,0.45); color: #e9d5ff;" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1">
                             🔍 AI ဝေါဟာရသစ်ရှာမည်
                         </button>
+                        <button type="button" onclick="window.extractGlossaryTermsBatchWithAI(1, 5)" style="background: rgba(139,92,246,0.20); border: 1px solid rgba(139,92,246,0.45); color: #ddd6fe;" class="px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="သိမ်းထားသော အခန်း ၁ မှ ၅ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                            🔍 ၁-၅ ခန်းရှာ
+                        </button>
+                        <button type="button" onclick="window.extractGlossaryTermsBatchWithAI(1, 10)" style="background: rgba(124,58,237,0.22); border: 1px solid rgba(139,92,246,0.5); color: #ddd6fe;" class="px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="သိမ်းထားသော အခန်း ၁ မှ ၁၀ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                            🔍 ၁-၁၀ ခန်းရှာ
+                        </button>
+                        <button type="button" onclick="window.extractGlossaryTermsBatchWithAI(1, 15)" style="background: rgba(109,40,217,0.24); border: 1px solid rgba(139,92,246,0.55); color: #ede9fe;" class="px-2 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="သိမ်းထားသော အခန်း ၁ မှ ၁၅ အထိ တစ်ခါတည်း ဝေါဟာရရှာမည်">
+                            🔍 ၁-၁၅ ခန်းရှာ
+                        </button>
                         <button type="button" onclick="window.scanMatchingTermsInSource()" style="background: rgba(14,165,233,0.2); border: 1px solid rgba(14,165,233,0.45); color: #7dd3fc;" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="လက်ရှိ Home ရှိ မူရင်းစာသားထဲ ပါဝင်နေသော Note နှင့် Archive ဝေါဟာရများကို စစ်ဆေးရန်">
                             🎯 မူရင်းစာထဲစစ်မည်
                         </button>
@@ -1616,7 +1619,7 @@
         <div class="glass-panel bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                    <h3 class="font-bold text-base sm:text-lg text-orange-400">Gemini API Keys (၅ ခု) နှင့် Model</h3>
+                    <h3 class="font-bold text-base sm:text-lg text-orange-400">Gemini API Keys (၁၀ ခု) နှင့် Model</h3>
                     <p class="text-[11px] text-slate-400 mt-0.5">Key တစ်ခု မရပါက နောက်တစ်ခုသို့ အလိုအလျောက် ပြောင်းသုံးပေးပါမည်</p>
                 </div>
                 <button type="button" onclick="window.toggleModal('apiModal')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">
@@ -1625,96 +1628,81 @@
             </div>
 
             <div class="space-y-3">
-                <div class="space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="block text-xs font-semibold text-amber-300">Google Gemini API Keys (တစ်ခုချင်းစီ Quota နှင့် အရေအတွက်)</label>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="window.resetApiKeyUsageCounts()" class="text-[11px] text-sky-400 hover:underline" style="background: transparent; border: none;">🔄 အရေအတွက် Reset</button>
-                            <button type="button" onclick="window.clearAllApiKeyInputs()" class="text-[11px] text-rose-400 hover:underline" style="background: transparent; border: none;">အားလုံးရှင်းမည်</button>
-                        </div>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-semibold text-amber-300">Google Gemini API Keys (Test နှိပ်၍ စစ်ဆေးနိုင်သည်)</label>
+                        <button type="button" onclick="window.clearAllApiKeyInputs()" class="text-[11px] text-rose-400 hover:underline" style="background: transparent; border: none;">အားလုံးရှင်းမည်</button>
                     </div>
 
-                    <!-- One-Click Quota Check Bar + Summary -->
-                    <div class="p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <button type="button" id="checkAllKeysQuotaBtn" onclick="window.checkAllApiKeysQuota()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;" class="px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:opacity-95 transition flex items-center gap-1.5">
-                                <span>⚡ Key ၅ ခုလုံး Quota စစ်ရန်</span>
-                            </button>
-                            <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer" class="text-[11px] text-orange-400 hover:underline font-medium">
-                                📊 AI Studio Usage ကြည့်ရန် ↗
-                            </a>
-                        </div>
-                        <div id="apiKeyQuotaSummaryBar" class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold">✓ သုံးလို့ရ: 0</span>
-                            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 font-semibold">⚠ Quota ပြည့်: 0</span>
-                            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 font-semibold">✕ Key မှား: 0</span>
-                            <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-semibold">ယနေ့သုံးပြီး: 0 ကြိမ်</span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-orange-400 w-12 shrink-0">Key 1:</span>
+                        <input type="text" id="apiKeyInput1" placeholder="AIzaSy... (အဓိက Key 1)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(1)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_1" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-orange-400 w-11 shrink-0">Key 1:</span>
-                            <input type="text" id="apiKeyInput1" placeholder="AIzaSy... (အဓိက Key 1)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                            <button type="button" onclick="window.testSingleApiKeySlot(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-1 pl-12 text-[11px]">
-                            <span id="keySlotUsageMeta_1" class="text-slate-400">ယနေ့: 0 ကြိမ် | စုစုပေါင်း: 0 ကြိမ်</span>
-                            <span id="keySlotStatus_1" class="font-bold text-slate-400"></span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-amber-400 w-12 shrink-0">Key 2:</span>
+                        <input type="text" id="apiKeyInput2" placeholder="AIzaSy... (အရန် Key 2)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(2)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_2" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-amber-400 w-11 shrink-0">Key 2:</span>
-                            <input type="text" id="apiKeyInput2" placeholder="AIzaSy... (အရန် Key 2)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                            <button type="button" onclick="window.testSingleApiKeySlot(2)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-1 pl-12 text-[11px]">
-                            <span id="keySlotUsageMeta_2" class="text-slate-400">ယနေ့: 0 ကြိမ် | စုစုပေါင်း: 0 ကြိမ်</span>
-                            <span id="keySlotStatus_2" class="font-bold text-slate-400"></span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-emerald-400 w-12 shrink-0">Key 3:</span>
+                        <input type="text" id="apiKeyInput3" placeholder="AIzaSy... (အရန် Key 3)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(3)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_3" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-emerald-400 w-11 shrink-0">Key 3:</span>
-                            <input type="text" id="apiKeyInput3" placeholder="AIzaSy... (အရန် Key 3)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                            <button type="button" onclick="window.testSingleApiKeySlot(3)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-1 pl-12 text-[11px]">
-                            <span id="keySlotUsageMeta_3" class="text-slate-400">ယနေ့: 0 ကြိမ် | စုစုပေါင်း: 0 ကြိမ်</span>
-                            <span id="keySlotStatus_3" class="font-bold text-slate-400"></span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-sky-400 w-12 shrink-0">Key 4:</span>
+                        <input type="text" id="apiKeyInput4" placeholder="AIzaSy... (အရန် Key 4)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(4)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_4" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-sky-400 w-11 shrink-0">Key 4:</span>
-                            <input type="text" id="apiKeyInput4" placeholder="AIzaSy... (အရန် Key 4)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                            <button type="button" onclick="window.testSingleApiKeySlot(4)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-1 pl-12 text-[11px]">
-                            <span id="keySlotUsageMeta_4" class="text-slate-400">ယနေ့: 0 ကြိမ် | စုစုပေါင်း: 0 ကြိမ်</span>
-                            <span id="keySlotStatus_4" class="font-bold text-slate-400"></span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-purple-400 w-12 shrink-0">Key 5:</span>
+                        <input type="text" id="apiKeyInput5" placeholder="AIzaSy... (အရန် Key 5)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(5)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_5" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-purple-400 w-11 shrink-0">Key 5:</span>
-                            <input type="text" id="apiKeyInput5" placeholder="AIzaSy... (အရန် Key 5)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                            <button type="button" onclick="window.testSingleApiKeySlot(5)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-1 pl-12 text-[11px]">
-                            <span id="keySlotUsageMeta_5" class="text-slate-400">ယနေ့: 0 ကြိမ် | စုစုပေါင်း: 0 ကြိမ်</span>
-                            <span id="keySlotStatus_5" class="font-bold text-slate-400"></span>
-                        </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-pink-400 w-12 shrink-0">Key 6:</span>
+                        <input type="text" id="apiKeyInput6" placeholder="AIzaSy... (အရန် Key 6)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(6)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_6" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
                     </div>
 
-                    <p class="text-[10.5px] text-slate-400 leading-relaxed">
-                        💡 မှတ်ချက် — Google API မှ ကျန်ရှိ Quota အတိအကျကို တိုက်ရိုက်မထုတ်ပေးသဖြင့် ဤအက်ပ်တွင် Key တစ်ခုချင်းစီ၏ နေ့စဉ်အသုံးပြုအရေအတွက်ကို မှတ်တမ်းတင်ထားပြီး နေ့စဉ် မြန်မာစံတော်ချိန် ၂:၃၀ နာရီ (Midnight PST) တွင် အလိုအလျောက် Reset လုပ်ပေးပါသည်။
-                    </p>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-teal-400 w-12 shrink-0">Key 7:</span>
+                        <input type="text" id="apiKeyInput7" placeholder="AIzaSy... (အရန် Key 7)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(7)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_7" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-indigo-400 w-12 shrink-0">Key 8:</span>
+                        <input type="text" id="apiKeyInput8" placeholder="AIzaSy... (အရန် Key 8)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(8)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_8" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-lime-400 w-12 shrink-0">Key 9:</span>
+                        <input type="text" id="apiKeyInput9" placeholder="AIzaSy... (အရန် Key 9)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(9)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_9" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-cyan-400 w-12 shrink-0">Key 10:</span>
+                        <input type="text" id="apiKeyInput10" placeholder="AIzaSy... (အရန် Key 10)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                        <button type="button" onclick="window.testSingleApiKeySlot(10)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-semibold shrink-0">Test</button>
+                        <span id="keySlotStatus_10" class="text-[11px] font-bold w-10 text-center shrink-0"></span>
+                    </div>
                 </div>
 
                 <div class="pt-1">
@@ -1769,47 +1757,6 @@
                 <button type="button" id="mobileShareFileBtn" onclick="window.shareLastDownloadedFile()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0" style="background: #059669; color: #fff; border: none;">
                     📤 Save to Phone
                 </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Live Floating Action Box (Translate / Glossary Search / Link Extract) -->
-    <div id="liveActionBox" class="fixed bottom-24 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md z-50 hidden">
-        <div id="liveActionBoxCard" class="nf-action-box-pop glass-panel bg-slate-900/95 text-white rounded-2xl shadow-2xl border border-orange-500/60 overflow-hidden" style="background: rgba(15,23,42,0.96); backdrop-filter: blur(14px);">
-            <div class="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-slate-700/60">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div id="liveActionBoxIconWrap" class="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-base shrink-0">
-                        <span id="liveActionBoxIcon">✨</span>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h4 id="liveActionBoxTitle" class="text-xs sm:text-sm font-bold text-orange-300 truncate">လုပ်ဆောင်နေပါသည်...</h4>
-                            <span id="liveActionBoxTimer" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">00:00</span>
-                        </div>
-                        <p id="liveActionBoxSubtext" class="text-[11px] text-slate-300 truncate mt-0.5">ခေတ္တစောင့်ဆိုင်းပေးပါ...</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" id="liveActionBoxMinBtn" onclick="window.toggleLiveActionBoxMinimize()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold transition" title="ချုံ့/ချဲ့ရန်">
-                        —
-                    </button>
-                    <button type="button" id="liveActionBoxCancelBtn" onclick="window.cancelActiveTranslation()" style="background: rgba(244,63,94,0.22); color: #fda4af; border: 1px solid rgba(244,63,94,0.4);" class="px-2.5 py-1 rounded-lg text-[11px] font-bold hover:opacity-90 transition">
-                        ✕ ရပ်မည်
-                    </button>
-                </div>
-            </div>
-
-            <div id="liveActionBoxBody" class="px-4 py-3 space-y-2.5">
-                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden relative">
-                    <div id="liveActionBoxProgressBar" class="h-full rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 nf-indeterminate-bar" style="width: 45%;"></div>
-                </div>
-
-                <div class="flex items-center justify-between text-[11px] text-slate-400">
-                    <span id="liveActionBoxStepBadge" class="font-medium text-amber-300">⚡ AI ချိတ်ဆက်နေသည်...</span>
-                    <span id="liveActionBoxMetricBadge" class="font-mono text-slate-300"></span>
-                </div>
-
-                <div id="liveActionBoxPreviewWrap" class="hidden p-2.5 rounded-xl bg-slate-950/75 border border-slate-700/70 text-xs text-slate-200 leading-relaxed max-h-24 overflow-y-auto whitespace-pre-wrap break-words font-sans"></div>
             </div>
         </div>
     </div>
@@ -3217,8 +3164,6 @@
             for (var i = 0; i < engines.length; i++) {
                 if (signal.aborted) break;
                 var eng = engines[i];
-                var engPct = Math.round(((i + 1) / engines.length) * 100);
-                setLiveActionBoxMeta('extract', 'Link မှ ဝတ္ထုစာသား ဆွဲထုတ်နေပါသည်', engPct, 'Engine ' + (i + 1) + ' / ' + engines.length, '');
                 setStatusBar(true, 'Engine ' + (i + 1) + '/' + engines.length + ' (' + eng.name + ') ဖြင့် စာသားဆွဲထုတ်နေပါသည်...', true);
 
                 try {
@@ -3391,10 +3336,10 @@
             else badge.classList.add('hidden');
         }
 
-        // ================= 5-SLOT GEMINI API KEY & AUTO-FAILOVER ENGINE =================
+        // ================= 10-SLOT GEMINI API KEY & AUTO-FAILOVER ENGINE =================
         function getConfiguredApiKeys() {
             var keys = [];
-            for (var i = 1; i <= 5; i++) {
+            for (var i = 1; i <= 10; i++) {
                 var k = safeGetItem('nf_gemini_api_key_' + i, '').trim();
                 if (k) keys.push({ slot: i, key: k });
             }
@@ -3413,11 +3358,11 @@
             var modelName = safeGetItem('nf_gemini_model', 'gemini-2.5-pro');
             var profModelLabel = document.getElementById('profileActiveModelLabel');
 
-            if (topBadge) topBadge.textContent = keys.length + '/5';
+            if (topBadge) topBadge.textContent = keys.length + '/10';
             if (profModelLabel) profModelLabel.textContent = modelName;
             if (activeBadge) {
                 if (keys.length === 0) {
-                    activeBadge.textContent = '⚠️ API Key ထည့်ရန် နှိပ်ပါ (0/5)';
+                    activeBadge.textContent = '⚠️ API Key ထည့်ရန် နှိပ်ပါ (0/10)';
                 } else {
                     var slotToShow = activeSlotNum || keys[0].slot;
                     activeBadge.textContent = '🔑 Key #' + slotToShow + ' (' + modelName + ')';
@@ -3425,139 +3370,8 @@
             }
         }
 
-        // ================= PER-KEY USAGE TRACKER & LIVE QUOTA CHECKER =================
-        function getGeminiPstDayKey() {
-            var pstNow = new Date(Date.now() - (8 * 60 * 60 * 1000));
-            return pstNow.toISOString().slice(0, 10);
-        }
-
-        function loadApiKeyUsageStats() {
-            var dayKey = getGeminiPstDayKey();
-            var raw = safeGetItem('nf_api_key_usage_stats_v1', '');
-            var stats = {};
-            try {
-                stats = raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                stats = {};
-            }
-            if (!stats || typeof stats !== 'object') stats = {};
-            var changed = false;
-            for (var i = 1; i <= 5; i++) {
-                var k = String(i);
-                if (!stats[k] || typeof stats[k] !== 'object') {
-                    stats[k] = { dayKey: dayKey, todayCount: 0, totalCount: 0, lastStatus: '', lastCheckedAt: '', lastError: '' };
-                    changed = true;
-                } else if (stats[k].dayKey !== dayKey) {
-                    stats[k].dayKey = dayKey;
-                    stats[k].todayCount = 0;
-                    if (stats[k].lastStatus === 'quota') stats[k].lastStatus = '';
-                    changed = true;
-                }
-            }
-            if (changed) {
-                try { safeSetItem('nf_api_key_usage_stats_v1', JSON.stringify(stats)); } catch (e) {}
-            }
-            return stats;
-        }
-
-        function saveApiKeyUsageStats(stats) {
-            try { safeSetItem('nf_api_key_usage_stats_v1', JSON.stringify(stats)); } catch (e) {}
-        }
-
-        function recordApiKeySlotUsage(slotNum, statusCode, incrementUsage, errorMsg) {
-            var stats = loadApiKeyUsageStats();
-            var entry = stats[String(slotNum)] || { dayKey: getGeminiPstDayKey(), todayCount: 0, totalCount: 0, lastStatus: '', lastCheckedAt: '', lastError: '' };
-            if (incrementUsage) {
-                entry.todayCount = (entry.todayCount || 0) + 1;
-                entry.totalCount = (entry.totalCount || 0) + 1;
-            }
-            if (statusCode) entry.lastStatus = statusCode;
-            entry.lastError = errorMsg ? String(errorMsg).slice(0, 90) : '';
-            try {
-                entry.lastCheckedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            } catch (e) {
-                entry.lastCheckedAt = '';
-            }
-            stats[String(slotNum)] = entry;
-            saveApiKeyUsageStats(stats);
-            renderApiKeyUsageUI();
-        }
-
-        function renderApiKeyUsageUI() {
-            var stats = loadApiKeyUsageStats();
-            var activeCount = 0;
-            var quotaCount = 0;
-            var invalidCount = 0;
-            var totalToday = 0;
-
-            for (var i = 1; i <= 5; i++) {
-                var entry = stats[String(i)] || { todayCount: 0, totalCount: 0, lastStatus: '', lastCheckedAt: '', lastError: '' };
-                var inp = document.getElementById('apiKeyInput' + i);
-                var hasKey = inp ? Boolean(inp.value.trim()) : Boolean(safeGetItem('nf_gemini_api_key_' + i, '').trim());
-                var metaEl = document.getElementById('keySlotUsageMeta_' + i);
-                var stEl = document.getElementById('keySlotStatus_' + i);
-
-                totalToday += (entry.todayCount || 0);
-
-                if (metaEl) {
-                    var metaTxt = 'ယနေ့: ' + (entry.todayCount || 0) + ' ကြိမ် | စုစုပေါင်း: ' + (entry.totalCount || 0) + ' ကြိမ်';
-                    if (entry.lastCheckedAt) metaTxt += ' · ' + entry.lastCheckedAt;
-                    metaEl.textContent = metaTxt;
-                    metaEl.title = entry.lastError || metaTxt;
-                }
-
-                if (stEl) {
-                    if (!hasKey) {
-                        stEl.textContent = '— မထည့်ရသေး';
-                        stEl.className = 'font-semibold text-slate-400';
-                    } else if (entry.lastStatus === 'active') {
-                        activeCount++;
-                        stEl.textContent = '✓ သုံးလို့ရ';
-                        stEl.className = 'font-bold text-emerald-400';
-                    } else if (entry.lastStatus === 'quota') {
-                        quotaCount++;
-                        stEl.textContent = '⚠ Quota ပြည့် (429)';
-                        stEl.className = 'font-bold text-amber-400';
-                    } else if (entry.lastStatus === 'invalid') {
-                        invalidCount++;
-                        stEl.textContent = '✕ Key မှား';
-                        stEl.className = 'font-bold text-rose-400';
-                    } else if (entry.lastStatus === 'neterr') {
-                        stEl.textContent = '✕ Net Err';
-                        stEl.className = 'font-bold text-rose-400';
-                    } else if (entry.lastStatus === 'checking') {
-                        stEl.textContent = '⏳ စစ်နေသည်...';
-                        stEl.className = 'font-bold text-sky-400';
-                    } else {
-                        stEl.textContent = '● မစစ်ရသေး';
-                        stEl.className = 'font-semibold text-slate-400';
-                    }
-                }
-            }
-
-            var summaryEl = document.getElementById('apiKeyQuotaSummaryBar');
-            if (summaryEl) {
-                summaryEl.innerHTML =
-                    '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold">✓ သုံးလို့ရ: ' + activeCount + '</span>' +
-                    '<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 font-semibold">⚠ Quota ပြည့်: ' + quotaCount + '</span>' +
-                    '<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 font-semibold">✕ Key မှား: ' + invalidCount + '</span>' +
-                    '<span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-semibold">ယနေ့သုံးပြီး: ' + totalToday + ' ကြိမ်</span>';
-            }
-        }
-
-        window.resetApiKeyUsageCounts = function() {
-            var dayKey = getGeminiPstDayKey();
-            var fresh = {};
-            for (var i = 1; i <= 5; i++) {
-                fresh[String(i)] = { dayKey: dayKey, todayCount: 0, totalCount: 0, lastStatus: '', lastCheckedAt: '', lastError: '' };
-            }
-            saveApiKeyUsageStats(fresh);
-            renderApiKeyUsageUI();
-            window.showToast('API Key ၅ ခုလုံး၏ အသုံးပြုအရေအတွက်ကို Reset လုပ်ပြီးပါပြီ');
-        };
-
         window.loadApiSettingsIntoModal = function() {
-            for (var i = 1; i <= 5; i++) {
+            for (var i = 1; i <= 10; i++) {
                 var inp = document.getElementById('apiKeyInput' + i);
                 if (inp) inp.value = safeGetItem('nf_gemini_api_key_' + i, '');
             }
@@ -3570,11 +3384,10 @@
                 if (exists) sel.value = model;
             }
             updateApiKeyBadges();
-            renderApiKeyUsageUI();
         };
 
         window.saveApiSettings = function() {
-            for (var i = 1; i <= 5; i++) {
+            for (var i = 1; i <= 10; i++) {
                 var inp = document.getElementById('apiKeyInput' + i);
                 if (inp) safeSetItem('nf_gemini_api_key_' + i, inp.value.trim());
             }
@@ -3582,115 +3395,47 @@
             var modelVal = (customInp && customInp.value.trim()) ? customInp.value.trim() : 'gemini-2.5-pro';
             safeSetItem('nf_gemini_model', modelVal);
             updateApiKeyBadges();
-            renderApiKeyUsageUI();
             window.toggleModal('apiModal');
             window.showToast('API Keys နှင့် Model (' + modelVal + ') ကို သိမ်းဆည်းပြီးပါပြီ');
         };
 
         window.clearAllApiKeyInputs = function() {
-            for (var i = 1; i <= 5; i++) {
+            for (var i = 1; i <= 10; i++) {
                 var inp = document.getElementById('apiKeyInput' + i);
+                var st = document.getElementById('keySlotStatus_' + i);
                 if (inp) inp.value = '';
+                if (st) st.textContent = '';
                 safeRemoveItem('nf_gemini_api_key_' + i);
             }
             safeRemoveItem('nf_gemini_api_key');
             updateApiKeyBadges();
-            renderApiKeyUsageUI();
             window.showToast('API Key အားလုံးကို ရှင်းလင်းလိုက်ပါပြီ');
         };
 
-        window.testSingleApiKeySlot = async function(slotNum, silent) {
+        window.testSingleApiKeySlot = async function(slotNum) {
             var inp = document.getElementById('apiKeyInput' + slotNum);
             var st = document.getElementById('keySlotStatus_' + slotNum);
             var key = inp ? inp.value.trim() : '';
             if (!key) {
-                recordApiKeySlotUsage(slotNum, '', false, '');
-                if (!silent) window.showToast('Key ' + slotNum + ' အကွက်ထဲတွင် API Key အရင်ထည့်ပါ');
-                return 'empty';
+                if (st) { st.textContent = 'ဗလာ'; st.className = 'text-[11px] font-bold w-10 text-center shrink-0 text-slate-400'; }
+                window.showToast('Key ' + slotNum + ' အကွက်ထဲတွင် API Key အရင်ထည့်ပါ');
+                return;
             }
-            if (st) { st.textContent = '⏳ စစ်နေသည်...'; st.className = 'font-bold text-sky-400'; }
-
-            var customInp = document.getElementById('customModelInput');
-            var targetModel = (customInp && customInp.value.trim()) ? customInp.value.trim() : safeGetItem('nf_gemini_model', 'gemini-2.5-pro');
-            var probeModels = [targetModel];
-            if (probeModels.indexOf('gemini-2.5-flash') === -1) probeModels.push('gemini-2.5-flash');
-
+            if (st) { st.textContent = '...'; st.className = 'text-[11px] font-bold w-10 text-center shrink-0 text-amber-400'; }
             try {
-                for (var m = 0; m < probeModels.length; m++) {
-                    var mdl = probeModels[m];
-                    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(mdl) + ':generateContent?key=' + encodeURIComponent(key);
-                    var res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ role: 'user', parts: [{ text: 'hi' }] }],
-                            generationConfig: { maxOutputTokens: 1 }
-                        })
-                    });
-
-                    if (res.ok) {
-                        safeSetItem('nf_gemini_api_key_' + slotNum, key);
-                        updateApiKeyBadges(slotNum);
-                        recordApiKeySlotUsage(slotNum, 'active', false, '');
-                        if (!silent) window.showToast('Key #' + slotNum + ' ✓ သုံးလို့ရပါသည် (' + mdl + ')');
-                        return 'active';
-                    }
-
-                    var errText = '';
-                    try {
-                        var errJson = await res.json();
-                        errText = (errJson && errJson.error && errJson.error.message) ? errJson.error.message : '';
-                    } catch (e) {}
-
-                    if (res.status === 404 && m < probeModels.length - 1) {
-                        continue;
-                    }
-
-                    if (res.status === 429 || /quota|resource_exhausted|rate limit/i.test(errText)) {
-                        safeSetItem('nf_gemini_api_key_' + slotNum, key);
-                        recordApiKeySlotUsage(slotNum, 'quota', false, errText || 'HTTP 429 Quota Exceeded');
-                        if (!silent) window.showToast('Key #' + slotNum + ' ⚠ Quota ပြည့်နေပါသည် (429)');
-                        return 'quota';
-                    }
-
-                    recordApiKeySlotUsage(slotNum, 'invalid', false, errText || ('HTTP ' + res.status));
-                    if (!silent) window.showToast('Key #' + slotNum + ' ✕ Key မှားနေပါသည် (' + res.status + ')');
-                    return 'invalid';
+                var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
+                if (res.ok) {
+                    if (st) { st.textContent = '✓ OK'; st.className = 'text-[11px] font-bold w-10 text-center shrink-0 text-emerald-400'; }
+                    safeSetItem('nf_gemini_api_key_' + slotNum, key);
+                    updateApiKeyBadges(slotNum);
+                    window.showToast('Key #' + slotNum + ' အောင်မြင်စွာ ချိတ်ဆက်နိုင်ပါသည်');
+                } else {
+                    if (st) { st.textContent = '✕ Err'; st.className = 'text-[11px] font-bold w-10 text-center shrink-0 text-rose-400'; }
+                    window.showToast('Key #' + slotNum + ' မမှန်ကန်ပါ (သို့) Quota ပြည့်နေပါသည်');
                 }
             } catch (e) {
-                recordApiKeySlotUsage(slotNum, 'neterr', false, e && e.message ? e.message : 'Network Error');
-                if (!silent) window.showToast('အင်တာနက် ချိတ်ဆက်မှု စစ်ဆေးပါ');
-                return 'neterr';
-            }
-            return 'invalid';
-        };
-
-        window.checkAllApiKeysQuota = async function() {
-            var btn = document.getElementById('checkAllKeysQuotaBtn');
-            var origHtml = btn ? btn.innerHTML : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<span>⏳ Key ၅ ခုလုံး စစ်ဆေးနေသည်...</span>';
-            }
-
-            var results = { active: 0, quota: 0, invalid: 0, empty: 0, neterr: 0 };
-            try {
-                for (var i = 1; i <= 5; i++) {
-                    var r = await window.testSingleApiKeySlot(i, true);
-                    if (results[r] !== undefined) results[r]++;
-                }
-                renderApiKeyUsageUI();
-                var configured = 5 - results.empty;
-                if (configured === 0) {
-                    window.showToast('စစ်ဆေးရန် API Key မထည့်ရသေးပါ');
-                } else {
-                    window.showToast('စစ်ဆေးပြီး — ✓ သုံးလို့ရ: ' + results.active + ' | ⚠ Quota ပြည့်: ' + results.quota + ' | ✕ Key မှား: ' + results.invalid);
-                }
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = origHtml || '<span>⚡ Key ၅ ခုလုံး Quota စစ်ရန်</span>';
-                }
+                if (st) { st.textContent = '✕ Net'; st.className = 'text-[11px] font-bold w-10 text-center shrink-0 text-rose-400'; }
+                window.showToast('အင်တာနက် ချိတ်ဆက်မှု စစ်ဆေးပါ');
             }
         };
 
@@ -3806,11 +3551,6 @@
                             try { errBody = await response.json(); } catch (e) {}
                             if (response.status !== 404) allKeysReturned404 = false;
                             lastErrorMsg = (errBody && errBody.error && errBody.error.message) ? errBody.error.message : ('HTTP ' + response.status);
-                            if (response.status === 429 || /quota|resource_exhausted|rate limit/i.test(lastErrorMsg)) {
-                                recordApiKeySlotUsage(slotObj.slot, 'quota', false, lastErrorMsg);
-                            } else if (response.status === 401 || response.status === 403 || /api key not valid|api_key_invalid/i.test(lastErrorMsg)) {
-                                recordApiKeySlotUsage(slotObj.slot, 'invalid', false, lastErrorMsg);
-                            }
                             continue;
                         }
 
@@ -3875,7 +3615,6 @@
                             }
 
                             if (accumulated.trim()) {
-                                recordApiKeySlotUsage(slotObj.slot, 'active', true, '');
                                 return accumulated.trim();
                             }
                             lastErrorMsg = 'AI ထံမှ စာသားပြန်မလာပါ';
@@ -3897,7 +3636,6 @@
                             .join('');
 
                         if (candidateText.trim()) {
-                            recordApiKeySlotUsage(slotObj.slot, 'active', true, '');
                             if (wantStream) onStreamChunk(candidateText.trim());
                             return candidateText.trim();
                         }
@@ -3986,8 +3724,6 @@
                 prevContext ? ('\n=== PREVIOUS CHAPTER CONTINUITY REFERENCE ===\n' + prevContext) : ''
             ].join('\n');
 
-            setLiveActionBoxMeta('translate', 'AI ဘာသာပြန်နေပါသည်', null, '0 စာလုံး', '');
-            setStatusBar(true, 'Wunzinn & MM Xianxia ဟန်ဖြင့် စတင်ဘာသာပြန်နေပါသည်...', true);
             try {
                 var translated = await callGeminiWithFailover(
                     'အောက်ပါ ဝတ္ထုအခန်းကို Wunzinn နှင့် MM Xianxia မှ ဝါရင့်ဘာသာပြန်ဆရာကြီးတစ်ဦး ကိုယ်တိုင်ရေးသားထားသကဲ့သို့ စက်ရုပ်မဆန်ဘဲ သဘာဝကျကျ၊ စီးဆင်းမှုအားကောင်းကောင်း၊ ဝတ္ထုဟန်အပြည့်ဖြင့် ဘာသာပြန်ပေးပါ:\n\n' + sourceText,
@@ -3999,8 +3735,6 @@
                             outBox.scrollTop = outBox.scrollHeight;
                         }
                         window.updateCharCount();
-                        var snippet = partialText.length > 180 ? ('...' + partialText.slice(-180).trim()) : partialText.trim();
-                        setLiveActionBoxMeta('translate', 'AI ဘာသာပြန်နေပါသည်', null, partialText.length.toLocaleString() + ' စာလုံး', snippet);
                     }
                 );
                 if (outBox) outBox.value = translated;
@@ -4037,8 +3771,6 @@
                 glossaryInstructions ? ('\n=== GLOSSARY ===\n' + glossaryInstructions) : ''
             ].join('\n');
 
-            setLiveActionBoxMeta('polish', 'AI စာသားချောမွေ့နေပါသည်', null, '0 စာလုံး', '');
-            setStatusBar(true, 'မြန်မာဝတ္ထုအရေးအသား ပိုမိုချောမွေ့အောင် ပြန်ချောနေပါသည်...', true);
             try {
                 var polished = await callGeminiWithFailover(
                     'အောက်ပါ မြန်မာဘာသာပြန်ဝတ္ထုကို စက်ရုပ်ဆန်သော စကားလုံးများဖယ်ရှားပြီး Wunzinn / MM Xianxia ဝတ္ထုဆရာကြီးများ၏ လက်ရာအတိုင်း ပိုမိုချောမွေ့လှပအောင် ပြန်လည်ပြင်ဆင်ပေးပါ (အကြောင်းအရာ တစ်ခုမှ မချန်ပါနှင့်):\n\n' + currentText,
@@ -4050,8 +3782,6 @@
                             outBox.scrollTop = outBox.scrollHeight;
                         }
                         window.updateCharCount();
-                        var snippet = partialText.length > 180 ? ('...' + partialText.slice(-180).trim()) : partialText.trim();
-                        setLiveActionBoxMeta('polish', 'AI စာသားချောမွေ့နေပါသည်', null, partialText.length.toLocaleString() + ' စာလုံး', snippet);
                     }
                 );
                 outBox.value = polished;
@@ -4301,8 +4031,6 @@
 
             if (activeTranslationAbortController) activeTranslationAbortController.abort();
             activeTranslationAbortController = new AbortController();
-            setLiveActionBoxMeta('glossary', 'AI ဝေါဟာရ ရှာဖွေနေပါသည်', null, 'Glossary Scan', '');
-            setStatusBar(true, 'ဇာတ်ကောင်၊ သိုင်းပညာ၊ နေရာ ဝေါဟာရများ စစ်ထုတ်နေပါသည်...', true);
 
             var prof = noteProfilesStore[activeNoteProfileId] || noteProfilesStore.global;
             var existingAllText = getProfileCombinedText(prof) + '\n' + getProfileCombinedText(noteProfilesStore.global);
@@ -4431,6 +4159,228 @@
             }
         };
 
+        window.extractGlossaryTermsBatchWithAI = async function(startCh, endCh) {
+            var vaultList = sortExtractedVaultAscending(getExtractedVault());
+            if (!vaultList || vaultList.length === 0) {
+                window.showToast('အခန်း ' + startCh + ' မှ ' + endCh + ' အထိ ဝေါဟာရရှာရန် "Link မှ ထုတ်ပြီးသား မူရင်းအခန်းများ" သိုလှောင်ခန်းထဲတွင် အခန်းများ အရင်သိမ်းဆည်းပါ');
+                return;
+            }
+
+            // Prefer chapters whose detected chapterNum falls within [startCh, endCh];
+            // if none match those exact numbers (e.g. chapters 51-65 or unnumbered), fall back to 1-based vault slice.
+            var selectedChapters = vaultList.filter(function(item) {
+                return typeof item.chapterNum === 'number' && !isNaN(item.chapterNum) && item.chapterNum >= startCh && item.chapterNum <= endCh;
+            });
+            var usedPositionFallback = false;
+            if (selectedChapters.length === 0) {
+                selectedChapters = vaultList.slice(Math.max(0, startCh - 1), endCh);
+                usedPositionFallback = true;
+            }
+            if (selectedChapters.length === 0) {
+                window.showToast('သိုလှောင်ခန်းထဲတွင် အခန်း ' + startCh + ' မှ ' + endCh + ' အတွင်း အခန်းမတွေ့ရှိပါ');
+                return;
+            }
+
+            var batchBtnIds = ['aiTermSearchBtn', 'aiTermBatch5Btn', 'aiTermBatch10Btn', 'aiTermBatch15Btn'];
+            batchBtnIds.forEach(function(id) {
+                var b = document.getElementById(id);
+                if (b) b.disabled = true;
+            });
+
+            if (activeTranslationAbortController) activeTranslationAbortController.abort();
+            activeTranslationAbortController = new AbortController();
+
+            var prof = noteProfilesStore[activeNoteProfileId] || noteProfilesStore.global;
+            var existingAllText = getProfileCombinedText(prof) + '\n' + getProfileCombinedText(noteProfilesStore.global);
+            var existingEntries = parseAllNoteEntries(existingAllText);
+            var existingMap = {};
+            var existingKeysList = [];
+            var activeRootRules = [];
+            var userCustomRoots = getCustomRootRules();
+            userCustomRoots.forEach(function(r) {
+                if (r && r.source && r.target) {
+                    activeRootRules.push({
+                        source: r.source.trim(),
+                        sourceLower: r.source.trim().toLowerCase(),
+                        target: r.target.trim(),
+                        isCustom: true
+                    });
+                }
+            });
+
+            existingEntries.forEach(function(e) {
+                var k = normalizeGlossaryLookupKey(e.source);
+                if (k && !existingMap[k]) {
+                    existingMap[k] = true;
+                    existingKeysList.push(k);
+                    var srcWordLower = e.source.toLowerCase();
+                    var isRootWord = e.target && e.source.trim().split(/\s+/).length <= 2 && e.source.trim().length >= 2;
+                    if (isRootWord) {
+                        activeRootRules.push({ source: e.source.trim(), sourceLower: srcWordLower, target: e.target.trim() });
+                    }
+                }
+            });
+
+            var ignoreList = getGlossaryIgnoreList().slice(0, 120);
+            var validCats = ['ကျင့်စဉ်', 'ဇာတ်ကောင်', 'သိုင်းကွက်/လက်နက်', 'နေရာ/ဂိုဏ်း', 'အခြား'];
+            var candidateItems = [];
+            var seenNew = {};
+
+            // Process in chunks of up to 5 chapters per AI call for accuracy and token safety
+            var chunkSize = 5;
+            var chunks = [];
+            for (var c = 0; c < selectedChapters.length; c += chunkSize) {
+                chunks.push(selectedChapters.slice(c, c + chunkSize));
+            }
+
+            var scannedCount = 0;
+            var abortedMidway = false;
+
+            try {
+                for (var bIdx = 0; bIdx < chunks.length; bIdx++) {
+                    if (activeTranslationAbortController.signal.aborted) {
+                        abortedMidway = true;
+                        break;
+                    }
+                    var chunk = chunks[bIdx];
+                    var firstItem = chunk[0];
+                    var lastItem = chunk[chunk.length - 1];
+                    var firstLabel = (typeof firstItem.chapterNum === 'number' && !isNaN(firstItem.chapterNum)) ? ('Ch ' + firstItem.chapterNum) : ('#' + (bIdx * chunkSize + 1));
+                    var lastLabel = (typeof lastItem.chapterNum === 'number' && !isNaN(lastItem.chapterNum)) ? ('Ch ' + lastItem.chapterNum) : ('#' + (bIdx * chunkSize + chunk.length));
+                    var chunkRangeLabel = chunk.length === 1 ? firstLabel : (firstLabel + '–' + lastLabel);
+
+                    setStatusBar(true, '🔍 ဝေါဟာရရှာနေသည် (' + chunkRangeLabel + ' • အပိုင်း ' + (bIdx + 1) + '/' + chunks.length + ')...', true);
+
+                    var perChapterCharCap = Math.floor(35000 / chunk.length);
+                    var combinedText = chunk.map(function(ch, idx) {
+                        var chHeader = (typeof ch.chapterNum === 'number' && !isNaN(ch.chapterNum))
+                            ? ('=== Chapter ' + ch.chapterNum + (ch.title ? (' - ' + ch.title) : '') + ' ===')
+                            : ('=== ' + (ch.title || ('Chapter ' + (bIdx * chunkSize + idx + 1))) + ' ===');
+                        return chHeader + '\n' + String(ch.text || '').trim().slice(0, perChapterCharCap);
+                    }).join('\n\n');
+
+                    var srcLower = combinedText.toLowerCase();
+                    var matchedGlossaryPairs = [];
+                    var rootGlossaryPairs = [];
+                    var fallbackGlossaryPairs = [];
+
+                    existingEntries.forEach(function(e) {
+                        var pairStr = e.target ? (e.source + ' = ' + e.target) : e.source;
+                        var srcWordLower = e.source.toLowerCase();
+                        var isRootWord = e.target && e.source.trim().split(/\s+/).length <= 2 && e.source.trim().length >= 2;
+                        if (srcLower.indexOf(srcWordLower) !== -1) {
+                            if (isRootWord) rootGlossaryPairs.push(pairStr);
+                            else matchedGlossaryPairs.push(pairStr);
+                        } else if (isRootWord && fallbackGlossaryPairs.length < 80) {
+                            fallbackGlossaryPairs.push(pairStr);
+                        }
+                    });
+                    // Include terms already found in earlier chunks so later chunks stay consistent & skip duplicates
+                    candidateItems.forEach(function(ci) {
+                        matchedGlossaryPairs.push(ci.source + ' = ' + ci.target);
+                    });
+
+                    var referenceGlossaryPairs = rootGlossaryPairs.concat(matchedGlossaryPairs).concat(fallbackGlossaryPairs).slice(0, 260);
+
+                    var prompt = [
+                        'Extract ONLY genuinely NEW proper nouns and special Xianxia/novel terms from the multiple chapters below (Character names, Cultivation realms, Martial techniques/weapons, Sects/Locations).',
+                        'Translate each term accurately into natural Myanmar Xianxia / Wunzinn style.',
+                        'STRICT CONSISTENCY, ANTI-DUPLICATE & QUALITY RULES:',
+                        '1. MANDATORY GLOSSARY CONSISTENCY: You MUST follow the exact Myanmar translations in the EXISTING GLOSSARY below whenever translating ANY new compound term, realm, sect, skill, or family name that contains a root word from it! For example, if the Existing Glossary defines "Wu = သိုင်း", then "Wu Pavilion" MUST use "သိုင်း" (e.g. "သိုင်းမဏ္ဍပ်") and "Wu Emperor" MUST be "သိုင်းဧကရာဇ်" — NEVER contradict the user\'s defined root translation.',
+                        '2. NEVER re-output any term that is ALREADY in the EXISTING GLOSSARY or IGNORED LIST below.',
+                        '3. NEVER extract possessive or title/honorific variants of an already-saved name (e.g., if "Su Lan" is already saved, do NOT output "Su Lan\'s", "Young Master Su Lan", or "Senior Brother Su Lan").',
+                        '4. NEVER extract generic common English words on their own (e.g., Sword, Elder, Master, System, Host, Ding, City, Mountain, Clan, Sect, Father, Brother).',
+                        '5. Format EACH line strictly as: [Category] Original Term = Myanmar Translation',
+                        '6. Allowed Categories ONLY: ဇာတ်ကောင်, ကျင့်စဉ်, သိုင်းကွက်/လက်နက်, နေရာ/ဂိုဏ်း',
+                        '7. Output ONLY the formatted lines. No numbering, no commentary, no markdown.',
+                        buildCustomRootRulesPromptBlock() ? ('\n' + buildCustomRootRulesPromptBlock()) : '',
+                        referenceGlossaryPairs.length > 0 ? ('\n=== EXISTING GLOSSARY (DO NOT RE-OUTPUT THESE; STRICTLY FOLLOW THEIR MYANMAR TRANSLATIONS FOR ANY COMPOUND TERMS) ===\n' + referenceGlossaryPairs.join('\n')) : '',
+                        ignoreList.length > 0 ? ('\n=== IGNORED TERMS (DO NOT OUTPUT) ===\n' + ignoreList.join(', ')) : '',
+                        '\nChapters Text (' + chunkRangeLabel + '):\n' + combinedText
+                    ].join('\n');
+
+                    var result = await callGeminiWithFailover(prompt, 'You are a strict, precise Xianxia glossary extractor who never outputs duplicates or generic words.', activeTranslationAbortController.signal);
+                    var lines = result.split(/\n+/);
+                    lines.forEach(function(line) {
+                        var parsed = parseNoteLineStructured(line, 0);
+                        if (parsed && parsed.source && parsed.target) {
+                            var key = normalizeGlossaryLookupKey(parsed.source);
+                            if (!key || seenNew[key]) return;
+                            if (existingMap[key] || isWordInIgnoreList(parsed.source) || isVariantOfExistingTerm(parsed.source, existingKeysList)) {
+                                return;
+                            }
+                            seenNew[key] = true;
+                            existingMap[key] = true;
+                            existingKeysList.push(key);
+                            var cat = validCats.indexOf(parsed.category) !== -1 ? parsed.category : 'အခြား';
+                            var matchedRootRule = null;
+                            var candLower = parsed.source.toLowerCase();
+                            for (var rIdx = 0; rIdx < activeRootRules.length; rIdx++) {
+                                var rr = activeRootRules[rIdx];
+                                if (rr.isCustom) {
+                                    if (candLower.indexOf(rr.sourceLower) !== -1) {
+                                        matchedRootRule = rr;
+                                        break;
+                                    }
+                                } else {
+                                    var escapedRoot = rr.sourceLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                                    var wordBoundaryRe = new RegExp('(^|[^a-z0-9])' + escapedRoot + '([^a-z0-9]|$)', 'i');
+                                    if (wordBoundaryRe.test(candLower)) {
+                                        matchedRootRule = rr;
+                                        break;
+                                    }
+                                }
+                            }
+                            candidateItems.push({
+                                checked: true,
+                                category: cat,
+                                source: parsed.source,
+                                target: parsed.target,
+                                rootRule: matchedRootRule
+                            });
+                        }
+                    });
+                    scannedCount += chunk.length;
+                }
+
+                if (candidateItems.length === 0) {
+                    if (!abortedMidway) {
+                        window.showToast('အခန်း (' + scannedCount + ') ခန်းထဲမှ ဝေါဟာရအသစ် မတွေ့ရှိပါ (ရှိပြီးသား သို့မဟုတ် Ignore List ထဲတွင် ပါဝင်ပြီးဖြစ်ပါသည်)');
+                    }
+                } else {
+                    pendingReviewedTerms = candidateItems;
+                    window.renderGlossaryReviewList();
+                    var revModal = document.getElementById('glossaryReviewModal');
+                    if (revModal && revModal.classList.contains('hidden')) {
+                        window.toggleModal('glossaryReviewModal');
+                    }
+                    var rangeDesc = usedPositionFallback
+                        ? ('သိမ်းထားသော အခန်း ' + scannedCount + ' ခန်း')
+                        : ('အခန်း ' + startCh + '–' + endCh + ' (' + scannedCount + ' ခန်း)');
+                    window.showToast(rangeDesc + ' မှ ဝေါဟာရအသစ် (' + candidateItems.length + ') ခု တွေ့ရှိပါသည် — စစ်ဆေးရွေးချယ်ပြီး Note ထဲထည့်ပါ');
+                }
+            } catch (err) {
+                if (candidateItems.length > 0) {
+                    pendingReviewedTerms = candidateItems;
+                    window.renderGlossaryReviewList();
+                    var revModalErr = document.getElementById('glossaryReviewModal');
+                    if (revModalErr && revModalErr.classList.contains('hidden')) {
+                        window.toggleModal('glossaryReviewModal');
+                    }
+                    window.showToast('အခန်း ' + scannedCount + ' ခန်းမှ တွေ့ရှိပြီးသား ဝေါဟာရ (' + candidateItems.length + ') ခုကို ပြသထားပါသည်');
+                } else if (err && err.name !== 'AbortError') {
+                    window.showToast(err.message || 'အခန်းများစုပေါင်း ဝေါဟာရရှာဖွေရာတွင် အဆင်မပြေပါ');
+                }
+            } finally {
+                batchBtnIds.forEach(function(id) {
+                    var b = document.getElementById(id);
+                    if (b) b.disabled = false;
+                });
+                activeTranslationAbortController = null;
+                setStatusBar(false);
+            }
+        };
+
         window.cancelActiveTranslation = function() {
             if (activeTranslationAbortController) {
                 activeTranslationAbortController.abort();
@@ -4440,6 +4390,10 @@
             if (exBtn) exBtn.disabled = false;
             var trBtn = document.getElementById('translateBtn');
             if (trBtn) trBtn.disabled = false;
+            ['aiTermSearchBtn', 'aiTermBatch5Btn', 'aiTermBatch10Btn', 'aiTermBatch15Btn'].forEach(function(id) {
+                var b = document.getElementById(id);
+                if (b) b.disabled = false;
+            });
             setStatusBar(false);
             window.showToast('လုပ်ဆောင်နေမှုကို ရပ်တန့်လိုက်ပါပြီ');
         };
@@ -5938,160 +5892,20 @@
             if (wEl) wEl.textContent = totalWords.toLocaleString();
         };
 
-        var liveActionBoxTimerInterval = null;
-        var liveActionBoxStartTime = 0;
-        var liveActionBoxMinimized = false;
-        var liveActionBoxCurrentMode = 'translate';
-
-        function applyLiveActionBoxTheme(mode) {
-            var card = document.getElementById('liveActionBoxCard');
-            var iconWrap = document.getElementById('liveActionBoxIconWrap');
-            var iconEl = document.getElementById('liveActionBoxIcon');
-            var titleEl = document.getElementById('liveActionBoxTitle');
-            var progBar = document.getElementById('liveActionBoxProgressBar');
-            var stepEl = document.getElementById('liveActionBoxStepBadge');
-
-            if (mode === 'extract') {
-                if (card) card.style.borderColor = 'rgba(16,185,129,0.65)';
-                if (iconWrap) { iconWrap.style.background = 'rgba(16,185,129,0.2)'; iconWrap.style.borderColor = 'rgba(16,185,129,0.45)'; }
-                if (iconEl) iconEl.textContent = '🌐';
-                if (titleEl) titleEl.className = 'text-xs sm:text-sm font-bold text-emerald-300 truncate';
-                if (progBar) progBar.style.background = 'linear-gradient(90deg, #10b981, #38bdf8)';
-                if (stepEl) stepEl.className = 'font-medium text-emerald-300';
-            } else if (mode === 'glossary') {
-                if (card) card.style.borderColor = 'rgba(168,85,247,0.65)';
-                if (iconWrap) { iconWrap.style.background = 'rgba(168,85,247,0.2)'; iconWrap.style.borderColor = 'rgba(168,85,247,0.45)'; }
-                if (iconEl) iconEl.textContent = '🔍';
-                if (titleEl) titleEl.className = 'text-xs sm:text-sm font-bold text-purple-300 truncate';
-                if (progBar) progBar.style.background = 'linear-gradient(90deg, #a855f7, #ec4899)';
-                if (stepEl) stepEl.className = 'font-medium text-purple-300';
-            } else if (mode === 'polish') {
-                if (card) card.style.borderColor = 'rgba(56,189,248,0.65)';
-                if (iconWrap) { iconWrap.style.background = 'rgba(56,189,248,0.2)'; iconWrap.style.borderColor = 'rgba(56,189,248,0.45)'; }
-                if (iconEl) iconEl.textContent = '🪄';
-                if (titleEl) titleEl.className = 'text-xs sm:text-sm font-bold text-sky-300 truncate';
-                if (progBar) progBar.style.background = 'linear-gradient(90deg, #38bdf8, #818cf8)';
-                if (stepEl) stepEl.className = 'font-medium text-sky-300';
-            } else {
-                if (card) card.style.borderColor = 'rgba(249,115,22,0.65)';
-                if (iconWrap) { iconWrap.style.background = 'rgba(249,115,22,0.2)'; iconWrap.style.borderColor = 'rgba(249,115,22,0.45)'; }
-                if (iconEl) iconEl.textContent = '✨';
-                if (titleEl) titleEl.className = 'text-xs sm:text-sm font-bold text-orange-300 truncate';
-                if (progBar) progBar.style.background = 'linear-gradient(90deg, #f97316, #fbbf24)';
-                if (stepEl) stepEl.className = 'font-medium text-amber-300';
-            }
-        }
-
-        function setLiveActionBoxMeta(mode, title, progressPct, metricText, previewSnippet) {
-            liveActionBoxCurrentMode = mode || 'translate';
-            applyLiveActionBoxTheme(liveActionBoxCurrentMode);
-
-            var titleEl = document.getElementById('liveActionBoxTitle');
-            var progBar = document.getElementById('liveActionBoxProgressBar');
-            var metricEl = document.getElementById('liveActionBoxMetricBadge');
-            var previewEl = document.getElementById('liveActionBoxPreviewWrap');
-
-            if (titleEl && title) titleEl.textContent = title;
-            if (metricEl) metricEl.textContent = metricText || '';
-
-            if (progBar) {
-                if (typeof progressPct === 'number' && !isNaN(progressPct)) {
-                    progBar.classList.remove('nf-indeterminate-bar');
-                    progBar.style.width = Math.max(8, Math.min(100, progressPct)) + '%';
-                    progBar.style.transform = 'none';
-                } else {
-                    progBar.classList.add('nf-indeterminate-bar');
-                    progBar.style.width = '45%';
-                }
-            }
-
-            if (previewEl) {
-                if (previewSnippet) {
-                    previewEl.textContent = previewSnippet;
-                    previewEl.classList.remove('hidden');
-                    previewEl.scrollTop = previewEl.scrollHeight;
-                } else {
-                    previewEl.classList.add('hidden');
-                }
-            }
-        }
-
-        window.toggleLiveActionBoxMinimize = function() {
-            liveActionBoxMinimized = !liveActionBoxMinimized;
-            var body = document.getElementById('liveActionBoxBody');
-            var minBtn = document.getElementById('liveActionBoxMinBtn');
-            if (body) {
-                if (liveActionBoxMinimized) body.classList.add('hidden');
-                else body.classList.remove('hidden');
-            }
-            if (minBtn) minBtn.textContent = liveActionBoxMinimized ? '+' : '—';
-        };
-
         function setStatusBar(visible, text, showCancel) {
             var bar = document.getElementById('statusBar');
             var txtEl = document.getElementById('statusText');
             var cancelBtn = document.getElementById('cancelTaskBtn');
-            var box = document.getElementById('liveActionBox');
-            var boxSub = document.getElementById('liveActionBoxSubtext');
-            var boxStep = document.getElementById('liveActionBoxStepBadge');
-            var boxCancel = document.getElementById('liveActionBoxCancelBtn');
-            var boxTimer = document.getElementById('liveActionBoxTimer');
-
-            if (bar) {
-                if (visible) {
-                    bar.classList.remove('hidden');
-                    if (txtEl && text) txtEl.textContent = text;
-                    if (cancelBtn) {
-                        if (showCancel) cancelBtn.classList.remove('hidden');
-                        else cancelBtn.classList.add('hidden');
-                    }
-                } else {
-                    bar.classList.add('hidden');
+            if (!bar) return;
+            if (visible) {
+                bar.classList.remove('hidden');
+                if (txtEl && text) txtEl.textContent = text;
+                if (cancelBtn) {
+                    if (showCancel) cancelBtn.classList.remove('hidden');
+                    else cancelBtn.classList.add('hidden');
                 }
-            }
-
-            if (box) {
-                if (visible) {
-                    var wasHidden = box.classList.contains('hidden');
-                    box.classList.remove('hidden');
-                    if (text) {
-                        if (boxSub) boxSub.textContent = text;
-                        if (boxStep) {
-                            boxStep.textContent = liveActionBoxCurrentMode === 'extract'
-                                ? '🌐 စာမျက်နှာချိတ်ဆက်ဆွဲထုတ်နေသည်'
-                                : (liveActionBoxCurrentMode === 'glossary'
-                                    ? '🔍 ဝေါဟာရစာရင်း စစ်ထုတ်နေသည်'
-                                    : '⚡ AI Streaming လုပ်ဆောင်နေသည်');
-                        }
-                    }
-                    if (boxCancel) {
-                        if (showCancel) boxCancel.classList.remove('hidden');
-                        else boxCancel.classList.add('hidden');
-                    }
-                    if (wasHidden) {
-                        liveActionBoxMinimized = false;
-                        var bodyEl = document.getElementById('liveActionBoxBody');
-                        var minBtnEl = document.getElementById('liveActionBoxMinBtn');
-                        if (bodyEl) bodyEl.classList.remove('hidden');
-                        if (minBtnEl) minBtnEl.textContent = '—';
-                        liveActionBoxStartTime = Date.now();
-                        if (boxTimer) boxTimer.textContent = '00:00';
-                        if (liveActionBoxTimerInterval) clearInterval(liveActionBoxTimerInterval);
-                        liveActionBoxTimerInterval = setInterval(function() {
-                            var elapsed = Math.floor((Date.now() - liveActionBoxStartTime) / 1000);
-                            var mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
-                            var ss = String(elapsed % 60).padStart(2, '0');
-                            var tEl = document.getElementById('liveActionBoxTimer');
-                            if (tEl) tEl.textContent = mm + ':' + ss;
-                        }, 1000);
-                    }
-                } else {
-                    box.classList.add('hidden');
-                    if (liveActionBoxTimerInterval) {
-                        clearInterval(liveActionBoxTimerInterval);
-                        liveActionBoxTimerInterval = null;
-                    }
-                }
+            } else {
+                bar.classList.add('hidden');
             }
         }
 
